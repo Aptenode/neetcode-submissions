@@ -1,0 +1,98 @@
+class Solution {
+
+
+
+/*
+nums 1,1,3,3
+
+
+                3
+              /   \
+              1    1
+
+              3
+              /
+              1
+
+              1
+
+              1    
+
+*/
+
+
+
+public int rob(int[] nums) {
+    int[] cache = new int[nums.length];
+    Arrays.fill(cache, -1);
+    return this.dfs(nums, nums.length - 1, cache);
+}
+
+
+private int dfs(int[] nums, int index, int[] cache) {
+    if(index < 0) {
+        return 0;
+    }
+    if(index == 0) {
+        return nums[index];
+    }
+    if(cache[index] != -1) {
+        return cache[index];
+    }
+
+
+    int rob = nums[index] + this.dfs(nums, index - 2, cache);
+    int other = this.dfs(nums, index - 1, cache);
+
+    cache[index] = Math.max(rob, other);
+
+    return Math.max(rob, other);
+}
+
+
+
+
+
+
+
+/*
+ I'm thinking of using Top Down approach and so to doing that i'm going to use DFS. The time complexity is going to be
+ ? i don't know before doing the implementation
+ After i'm thinking of something in time O(2^n) space: O(n) where we can have in worst case all the nodes in the call stack 
+
+nums 1,1,3,3
+
+
+                3
+              /   \
+              1    1
+
+              3
+              /
+              1
+
+              1
+
+              1    
+
+*/
+
+
+// public int rob(int[] nums) {
+//     return this.dfs(nums, nums.length - 1);
+// }
+
+
+// private int dfs(int[] nums, int index) {
+//     if(index <= 0) {
+//         return 0;
+//     }
+
+//     int rob = nums[index] + this.dfs(nums, index - 2);
+//     int other = this.dfs(nums, index - 1);
+
+//     return Math.max(rob, other);
+// }
+
+
+}

@@ -1,0 +1,102 @@
+class Solution {
+
+/*
+
+I'm thinking of DP programing, with first Top down approach because the result is not contigus. We have a circular adjacent input so to be able to work with the associated constraints we have to split int two list. The first including the first value of the array and excluding the last, the second array the counter.
+
+I'm going to generate recursivly a decision tree for each list and find the best rob at the end i'm gonna compare between the two list, wich one is the best rob. By using a memoising cache i'm gonna compute a node only once.
+
+   rob1 [2,9,8,3]
+   rob2 [9,8,3,6]
+
+      [2  9  8  3]
+          ^
+   dp  2  9  10 12
+       0  1  2  3            
+
+                             /     \
+                            12      8
+                                   /  \
+                                  10   9
+                                        \
+                                         2
+
+
+time: O(n) where n is the length of the input, we are going to through it twice, but sequentially so O(2n) => O(n)
+space: O(n) where n is the length of input and also the height of the tree that we are going to have as nb call in the call stack.
+
+*/
+
+public int rob(int[] nums) {
+	if(nums.length == 1) {
+		return nums[0];
+	} else if (nums.length == 2) {
+		return Math.max(nums[0], nums[1]);
+	}
+
+	int[] cache = new int[nums.length - 1];
+	Arrays.fill(cache, -1);
+
+	int[] sample1 = Arrays.copyOfRange(nums, 0, nums.length - 1);
+	int[] sample2 = Arrays.copyOfRange(nums, 1, nums.length);
+
+	int rob1 = this.dfs(sample1, sample1.length - 1, cache);
+	
+	Arrays.fill(cache, -1);
+
+	int rob2 = this.dfs(sample2, sample2.length - 1, cache);
+
+	return Math.max(rob1, rob2);
+}
+
+/*
+
+[,6]
+ 0 1 2 3 4
+
+rob1 = 2,9,8,3
+rob2 = 9,8,3,6
+
+
+nums = 9  8  3  6
+                ^
+       0  1  2  3
+dp  =  9  9  12 15
+
+*/
+
+private int dfs(int[] nums, int node, int[] cache) {
+	if (node < 0) {
+		return 0;
+	}
+
+	if(node == 0) {
+		return nums[node];
+	}
+
+	if(cache[node] != -1) {
+		return cache[node];
+	}
+
+
+	int rob1 = this.dfs(nums, node - 1, cache);
+
+	int rob2 = this.dfs(nums, node - 2, cache) + nums[node];
+
+
+	cache[node] = Math.max(rob1, rob2);
+
+	return cache[node];
+}
+
+
+
+
+
+}
+
+
+
+
+
+

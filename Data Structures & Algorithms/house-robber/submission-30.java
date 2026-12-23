@@ -1,0 +1,33 @@
+class Solution {
+
+public int rob(int[] nums) {
+	int[] cache = new int[nums.length];
+	Arrays.fill(cache, -1);
+	return this.dfs(nums, nums.length - 1, cache); 
+}
+
+private int dfs(int[] nums, int index, int[] cache) {
+
+	if(index < 0) {
+		return 0;
+	}
+
+	if(index == 0) {
+		return nums[index];
+	}
+
+	if(cache[index] != -1) {
+		return cache[index];
+	}
+
+
+	int rob = nums[index] + this.dfs(nums, index - 2, cache);
+
+	int other = this.dfs(nums, index - 1, cache);
+
+
+	cache[index] = Math.max(rob, other);
+
+	return cache[index];
+}
+}
